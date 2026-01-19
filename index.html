@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Para Nayrielle 💖</title>
+<style>
+body{
+  margin:0;overflow:hidden;
+  background:radial-gradient(circle at top,#1b1f3b,#0b0d1a);
+  color:white;font-family:Arial,Helvetica,sans-serif;
+}
+.container{
+  height:100vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  text-align:center;padding:30px;position:relative;
+}
+.hidden{display:none}
+p{font-size:22px;max-width:800px;line-height:1.8}
+button{
+  padding:18px 40px;font-size:18px;
+  border:none;border-radius:30px;
+  background:white;color:#1b1f3b;
+  cursor:pointer;margin-top:30px;
+}
+.big-btn{font-size:20px;padding:20px 50px}
+
+/* estrelas */
+.star{position:absolute;width:2px;height:2px;background:white;opacity:.7}
+
+/* estrelas caindo */
+.falling{animation:fall 12s linear infinite}
+@keyframes fall{
+  from{transform:translateY(-100vh)}
+  to{transform:translateY(100vh)}
+}
+
+/* coração blocos */
+.heart-grid{
+  font-size:18px;line-height:18px;
+  white-space:pre;font-family:monospace
+}
+
+/* chuva de texto */
+.rain{
+  position:absolute;font-size:20px;opacity:.8;
+  animation:rain 3s linear forwards;
+}
+@keyframes rain{
+  from{top:-50px}
+  to{top:100vh;opacity:0}
+}
+
+/* rosas */
+.rose{position:absolute;font-size:24px;animation:rain 4s linear forwards}
+</style>
+</head>
+
+<body>
+
+<!-- 🌌 TELA 1 -->
+<div class="container" id="screen1">
+  <p id="introText"></p>
+  <button class="big-btn" onclick="goTo2()">Continuar</button>
+</div>
+
+<!-- ❤️ TELA 2 -->
+<div class="container hidden" id="screen2">
+  <button class="big-btn" onclick="buildHeart()">Você é a chave do meu coração</button>
+  <pre class="heart-grid" id="heartGrid"></pre>
+  <button onclick="goTo3()">Continuar</button>
+</div>
+
+<!-- 🔐 TELA 3 -->
+<div class="container hidden" id="screen3">
+  <p>Escolha um, mas com cuidado…</p>
+  <button onclick="alert('Eu te amo ❤️')">Opção 1</button>
+  <button onclick="alert('Eu te adoro 💖')">Opção 2</button>
+  <button onclick="alert('Eu quero você pra sempre 💍')">Opção 3</button>
+  <button onclick="goTo4()">Continuar</button>
+</div>
+
+<!-- 🌧️ TELA 4 -->
+<div class="container hidden" id="screen4">
+  <button class="big-btn" onclick="rainName()">Clique aqui</button>
+  <p id="mindText" class="hidden">Você não sai da minha mente.</p>
+  <button id="btn4" class="hidden" onclick="goTo5()">Continuar</button>
+</div>
+
+<!-- 🌹 TELA 5 -->
+<div class="container hidden" id="screen5">
+  <div style="font-size:80px">🤵👰</div>
+  <button class="big-btn" onclick="rainRoses()">Finalizar 💍</button>
+  <button id="btn5" class="hidden" onclick="goTo6()">Continuar</button>
+</div>
+
+<!-- 💌 TELA 6 FINAL -->
+<div class="container hidden" id="screen6">
+  <button class="big-btn" onclick="revealFinal()">Revelar</button>
+  <p id="finalText"></p>
+</div>
+
+<script>
+// 🌌 TEXTO INICIAL LONGO
+const intro = `
+Eu demorei para fazer isso,
+porque eu queria encontrar palavras
+que chegassem o mais perto possível
+do que eu sinto por você.
+
+Talvez eu nunca consiga explicar direito,
+mas a verdade é simples…
+
+Desde que você chegou,
+meus dias ficaram mais leves,
+meus medos menores,
+e meus sonhos maiores.
+
+Se você está lendo isso agora,
+é porque eu confiei em você
+um pedaço muito sensível do meu coração.
+`;
+
+function typeText(el,text,speed=40){
+  let i=0;el.innerHTML="";
+  const it=setInterval(()=>{
+    el.innerHTML+=text.charAt(i++);
+    if(i>=text.length)clearInterval(it)
+  },speed);
+}
+
+typeText(introText,intro);
+
+// estrelas fundo + caindo
+for(let i=0;i<150;i++){
+  const s=document.createElement("div");
+  s.className="star falling";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.animationDuration=8+Math.random()*8+"s";
+  document.body.appendChild(s);
+}
+
+function goTo2(){
+  screen1.classList.add("hidden");
+  screen2.classList.remove("hidden");
+}
+
+// ❤️ coração em blocos
+const heartShape = [
+"  🟥🟥   🟥🟥  ",
+" 🟥🟥🟥 🟥🟥🟥 ",
+"🟥🟥🟥🟥🟥🟥🟥",
+" 🟥🟥🟥🟥🟥🟥 ",
+"  🟥🟥🟥🟥🟥  ",
+"    🟥🟥🟥    ",
+"      🟥      "
+];
+
+let buildIndex=0;
+function buildHeart(){
+  heartGrid.innerText="";
+  buildIndex=0;
+  const lines=heartShape.join("\n").split("");
+  const it=setInterval(()=>{
+    heartGrid.innerText+=lines[buildIndex++];
+    if(buildIndex>=lines.length)clearInterval(it);
+  },20);
+}
+
+function goTo3(){
+  screen2.classList.add("hidden");
+  screen3.classList.remove("hidden");
+}
+
+function goTo4(){
+  screen3.classList.add("hidden");
+  screen4.classList.remove("hidden");
+}
+
+// 🌧️ chuva do nome Nayrielle
+function rainName(){
+  for(let i=0;i<80;i++){
+    const d=document.createElement("div");
+    d.className="rain";
+    d.innerText="Nayrielle";
+    d.style.left=Math.random()*100+"vw";
+    d.style.animationDelay=Math.random()*3+"s";
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(),3000);
+  }
+  setTimeout(()=>{
+    mindText.classList.remove("hidden");
+    btn4.classList.remove("hidden");
+  },3000);
+}
+
+function goTo5(){
+  screen4.classList.add("hidden");
+  screen5.classList.remove("hidden");
+}
+
+// 🌹 chuva de rosas
+function rainRoses(){
+  for(let i=0;i<100;i++){
+    const r=document.createElement("div");
+    r.className="rose";
+    r.innerText="🌹";
+    r.style.left=Math.random()*100+"vw";
+    r.style.animationDelay=Math.random()*2+"s";
+    document.body.appendChild(r);
+    setTimeout(()=>r.remove(),4000);
+  }
+  setTimeout(()=>{btn5.classList.remove("hidden")},3000);
+}
+
+function goTo6(){
+  screen5.classList.add("hidden");
+  screen6.classList.remove("hidden");
+}
+
+// 💌 TEXTO FINAL COM DATA
+const finalMessage = `
+Nayrielle,
+
+Se você chegou até aqui,
+é porque teve paciência,
+curiosidade,
+e carinho suficiente
+para atravessar cada pedacinho disso comigo.
+
+Mas a verdade é que nenhum efeito,
+nenhuma animação,
+nenhum código…
+
+consegue mostrar de verdade
+o tamanho do que eu sinto por você.
+
+Eu te amo nos detalhes,
+nos silêncios,
+nos dias difíceis
+e nos dias felizes.
+
+E se um dia você duvidar,
+volta aqui.
+
+Eu ainda estarei te escolhendo.
+
+16/12/2025
+`;
+
+function revealFinal(){
+  typeText(finalText,finalMessage,35);
+}
+</script>
+
+</body>
+  </html>
